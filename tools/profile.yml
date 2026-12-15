@@ -1,0 +1,60 @@
+name: Update profile city, fish and stats
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # every day at 00:30 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile.yml", "scripts/**"]
+
+concurrency:
+  group: profile-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # only to commit the regenerated SVGs
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: 3D contribution city
+        run: python3 scripts/city.py "${{ github.repository_owner }}" profile/city-3d.svg --accent "#3de0ff"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fish tank on the contribution graph
+        run: python3 scripts/fish.py "${{ github.repository_owner }}" profile/fish.svg --accent "#3de0ff"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stats, streak, languages, activity and trophies
+        run: python3 scripts/cards.py "${{ github.repository_owner }}" profile --accent "#3de0ff"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate generated SVGs
+        run: |
+          python3 - <<'PY'
+          import glob, xml.dom.minidom as m
+          files = sorted(glob.glob("profile/*.svg"))
+          assert files, "no SVGs generated"
+          for f in files:
+              m.parse(f)
+              print("ok", f)
+          PY
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Update profile city, fish and stats"
+          git push

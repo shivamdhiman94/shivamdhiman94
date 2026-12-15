@@ -1,0 +1,26 @@
+{
+  "username": "shivamdhiman94",
+  "name": "Shivam Dhiman",
+  "accent": "#3de0ff",
+  "roles": ["Full-Stack Developer", "AI / ML", "B.Tech CSE"],
+  "chips": ["@shivamdhiman94", "Quantum University"],
+  "headlines": [
+    "I build full-stack products and AI systems.",
+    "Agentic email forensics, college ERP, ATS resume analysis.",
+    "B.Tech CSE at Quantum University."
+  ],
+  "about": "B.Tech Computer Science and Engineering student at Quantum University. I build full-stack products and applied AI/ML systems: an agentic email-threat forensics platform, a role-based college ERP, an explainable ATS resume analyzer and a YOLOv8 computer-vision analytics platform. I care about tested, explainable code over black boxes.",
+  "now": "working on NetraX, my Smart India Hackathon 2026 project.",
+  "links": [
+    {"kind": "github", "label": "GitHub", "handle": "@shivamdhiman94", "url": "https://github.com/shivamdhiman94"},
+    {"kind": "guides", "label": "Repositories", "handle": "all projects", "url": "https://github.com/shivamdhiman94?tab=repositories"}
+  ],
+  "work_subtitle": "public projects, real code",
+  "projects": [
+    {"repo": "NetraX", "url": "https://github.com/shivamdhiman94/NETRAX", "description": "Agentic AI email threat detection and forensics for SIH 2026 (SIH26106).", "language": "TypeScript", "language_color": "#3178c6"},
+    {"repo": "College ERP System", "url": "https://github.com/shivamdhiman94/college-erp", "description": "Role-based ERP for admins, faculty and students. FastAPI, React 18, Tailwind.", "language": "JavaScript", "language_color": "#f1e05a"},
+    {"repo": "ResumeIQ", "url": "https://github.com/shivamdhiman94/resume-analyze", "description": "Explainable ATS scoring and job-description matching for resumes.", "language": "Python", "language_color": "#3572A5"},
+    {"repo": "AI Vision Analytics", "url": "https://github.com/shivamdhiman94/YOLO-CV-", "description": "YOLOv8 detection, ByteTrack tracking and an analytics dashboard.", "language": "Python", "language_color": "#3572A5"}
+  ],
+  "tools": ["py", "ts", "js", "cpp", "react", "fastapi", "tailwind", "postgres", "pytorch", "opencv", "sklearn", "git"]
+}
